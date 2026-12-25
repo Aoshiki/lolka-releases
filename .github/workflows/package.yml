@@ -6,8 +6,8 @@ on:
         description: Stable Android version
         type: string
         required: true
-      revision:
-        description: Exact SHA of verified packages branch
+      manifest:
+        description: Public version, filenames and SHA-256 from the signed release
         type: string
         required: true
 permissions:
@@ -20,36 +20,32 @@ jobs:
     timeout-minutes: 12
     env:
       V: ${{ inputs.version }}
-      REVISION: ${{ inputs.revision }}
+      MANIFEST: ${{ inputs.manifest }}
       GH_REPO: Aoshiki/lolka-releases
     steps:
-      - name: Verify the public snapshot and restore signed APKs
+      - name: Verify signed APKs from the production download endpoint
         run: |
           set -euo pipefail
-          [[ $V =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $REVISION =~ ^[a-f0-9]{40}$ ]]
-          git clone -q --single-branch --depth=1 --branch "packages-android-$V" "https://github.com/$GH_REPO.git" packages
-          test "$(git -C packages rev-parse HEAD)" = "$REVISION"
+          [[ $V =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           mkdir out
           export PATH="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d |sort -V|tail -1):$PATH"
           python3 - <<'PY'
           import hashlib, json, os, re, subprocess
           from pathlib import Path
-          folder, out = Path("packages"), Path("out")
+          out = Path("out")
           version = os.environ["V"]
-          data = json.loads((folder/"android.json").read_text())
-          assert data.pop("storage") == "files" and data["versionName"] == version
+          data = json.loads(os.environ["MANIFEST"])
+          assert set(data) == {"versionName","versionCode","file","sha256","tags","abis"}
+          assert data["versionName"] == version
           assert type(data["versionCode"]) is int and data["versionCode"] > 0
           assert data["abis"].keys() <= {"arm64-v8a","armeabi-v7a","x86","x86_64"}
           for abi, entry in [("", data), *data["abis"].items()]:
               name = "lolka-" + version + ("-" + abi if abi else "") + ".apk"
-              n = entry.pop("parts")
-              assert entry["file"] == name and 1 <= n <= 32
+              assert not abi or set(entry) == {"file","sha256"}
+              assert entry["file"] == name and re.fullmatch("[a-f0-9]{64}",entry["sha256"])
               file = out/name
-              with file.open("wb") as stream:
-                  for index in range(1, n+1):
-                      part = folder/(name+".part"+str(index))
-                      assert part.is_file() and not part.is_symlink()
-                      stream.write(part.read_bytes())
+              url = "https://lolka.aoshi.ru/api/app/download" + ("?abi=" + abi if abi else "")
+              subprocess.run(["curl","-fsS","--max-time","150","--retry","2","--max-filesize","536870912","-o",file,url], check=True)
               with file.open("rb") as stream:
                   assert hashlib.file_digest(stream, "sha256").hexdigest() == entry["sha256"]
               cert = subprocess.check_output(["apksigner","verify","--print-certs",file],text=True)
