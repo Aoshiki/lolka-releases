@@ -1,0 +1,77 @@
+name: Publish signed Android APKs
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable Android version
+        type: string
+        required: true
+      revision:
+        description: Exact SHA of verified packages branch
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency: publish-android
+jobs:
+  publish:
+    if: github.repository == 'Aoshiki/lolka-releases' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      V: ${{ inputs.version }}
+      REVISION: ${{ inputs.revision }}
+      GH_REPO: Aoshiki/lolka-releases
+    steps:
+      - name: Verify the public snapshot and restore signed APKs
+        run: |
+          set -euo pipefail
+          [[ $V =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $REVISION =~ ^[a-f0-9]{40}$ ]]
+          git clone -q --single-branch --depth=1 --branch "packages-android-$V" "https://github.com/$GH_REPO.git" packages
+          test "$(git -C packages rev-parse HEAD)" = "$REVISION"
+          mkdir out
+          export PATH="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d |sort -V|tail -1):$PATH"
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          folder, out = Path("packages"), Path("out")
+          version = os.environ["V"]
+          data = json.loads((folder/"android.json").read_text())
+          assert data.pop("storage") == "files" and data["versionName"] == version
+          assert type(data["versionCode"]) is int and data["versionCode"] > 0
+          assert data["abis"].keys() <= {"arm64-v8a","armeabi-v7a","x86","x86_64"}
+          for abi, entry in [("", data), *data["abis"].items()]:
+              name = "lolka-" + version + ("-" + abi if abi else "") + ".apk"
+              n = entry.pop("parts")
+              assert entry["file"] == name and 1 <= n <= 32
+              file = out/name
+              with file.open("wb") as stream:
+                  for index in range(1, n+1):
+                      part = folder/(name+".part"+str(index))
+                      assert part.is_file() and not part.is_symlink()
+                      stream.write(part.read_bytes())
+              with file.open("rb") as stream:
+                  assert hashlib.file_digest(stream, "sha256").hexdigest() == entry["sha256"]
+              cert = subprocess.check_output(["apksigner","verify","--print-certs",file],text=True)
+              assert re.findall("certificate SHA-256 digest: ([a-f0-9]+)",cert) == ["e138bd23099b7e3edc87e0b85d52ac1c9c844eefb483d38459160edf12f1dd04"]
+              package = subprocess.check_output(["aapt","dump","badging",file],text=True).splitlines()[0]
+              assert package.startswith(f"package: name='com.lolka.messenger' versionCode='{data['versionCode']}' versionName='{version}'")
+          (out/"android.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          PY
+      - name: Attach verified files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd out
+          tag="android-$V"
+          sha256sum *.apk > SHA256SUMS
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" --draft --title "Лолька для Android $V" --notes "Универсальный APK подходит для всех поддерживаемых архитектур. Контрольные суммы приведены в SHA256SUMS."
+          fi
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          gh release upload "$tag" *.apk SHA256SUMS android.json --clobber
+          previous=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
+          latest=true
+          if [[ -n $previous && $(printf '%s\n' "$previous" "$tag" |sort -V|tail -1) != "$tag" ]]; then latest=false; fi
+          gh release edit "$tag" --draft=false --latest="$latest"
