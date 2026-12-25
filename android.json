@@ -1,0 +1,21 @@
+{
+  "versionName": "1.2.1",
+  "versionCode": 513,
+  "tags": [],
+  "abis": {
+    "arm64-v8a": {
+      "file": "lolka-1.2.1-arm64-v8a.apk",
+      "sha256": "e07d0348322b84d5f056a5f2cab6eadcf3a46b175ea16032b8cac6ac9f3e9df2"
+    },
+    "armeabi-v7a": {
+      "file": "lolka-1.2.1-armeabi-v7a.apk",
+      "sha256": "0e0d55468a9fd1081af2b0459c0255a53f185b11930500a1a2e6ddf3d1183961"
+    },
+    "x86_64": {
+      "file": "lolka-1.2.1-x86_64.apk",
+      "sha256": "9e7388cac69f8f84a7e17e90b5ba100f23f958448d7b1e3c69e29fd829c27333"
+    }
+  },
+  "file": "lolka-1.2.1.apk",
+  "sha256": "787bbafecd143f02db952399f81770f4f957a52df2a6583ea41a4aee21def70d"
+}
