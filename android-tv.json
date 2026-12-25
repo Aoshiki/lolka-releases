@@ -1,0 +1,25 @@
+{
+  "versionName": "1.0.509",
+  "versionCode": 509,
+  "tags": [
+    "аниме",
+    "впн",
+    "тв"
+  ],
+  "abis": {
+    "arm64-v8a": {
+      "file": "lolka-1.0.509-arm64-v8a.apk",
+      "sha256": "50b1ae506d35c455ed51e18f703ad5572f8a140f8eb6351aaddb0b81e772b15f"
+    },
+    "armeabi-v7a": {
+      "file": "lolka-1.0.509-armeabi-v7a.apk",
+      "sha256": "7202a355efdb93c6b541eb08d2ed33363f7d453fbec341392b16df6672cf0437"
+    },
+    "x86_64": {
+      "file": "lolka-1.0.509-x86_64.apk",
+      "sha256": "6416c23393b7867b3df63434d94a8135e72f6f88ff9e3c9832d61e4e99d92a91"
+    }
+  },
+  "file": "lolka-1.0.509.apk",
+  "sha256": "a9b5635889192ff4423d7404a649cda1d914be71e030b3239bd88ced652e2497"
+}
