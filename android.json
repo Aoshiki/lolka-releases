@@ -1,21 +1,25 @@
 {
-  "versionName": "1.2.1",
-  "versionCode": 513,
-  "tags": [],
+  "versionName": "1.2.2",
+  "versionCode": 514,
+  "tags": [
+    "аниме",
+    "кино",
+    "тв"
+  ],
   "abis": {
     "arm64-v8a": {
-      "file": "lolka-1.2.1-arm64-v8a.apk",
-      "sha256": "e07d0348322b84d5f056a5f2cab6eadcf3a46b175ea16032b8cac6ac9f3e9df2"
+      "file": "lolka-1.2.2-arm64-v8a.apk",
+      "sha256": "10bf74c32558b974876ecdf880c90038c802fb863e09b413e03f6e1814dc6656"
     },
     "armeabi-v7a": {
-      "file": "lolka-1.2.1-armeabi-v7a.apk",
-      "sha256": "0e0d55468a9fd1081af2b0459c0255a53f185b11930500a1a2e6ddf3d1183961"
+      "file": "lolka-1.2.2-armeabi-v7a.apk",
+      "sha256": "948f0f4c31ab225dc54b84aadf49e3a325e750461c1667981a494d3a29b28a10"
     },
     "x86_64": {
-      "file": "lolka-1.2.1-x86_64.apk",
-      "sha256": "9e7388cac69f8f84a7e17e90b5ba100f23f958448d7b1e3c69e29fd829c27333"
+      "file": "lolka-1.2.2-x86_64.apk",
+      "sha256": "7a726b43cff32bcaf1ffb3f5c2ec0c5f23bd74040312a25a9623dafe2eb25858"
     }
   },
-  "file": "lolka-1.2.1.apk",
-  "sha256": "787bbafecd143f02db952399f81770f4f957a52df2a6583ea41a4aee21def70d"
+  "file": "lolka-1.2.2.apk",
+  "sha256": "6d91360a04ca23ba6c9e2dbc82b375d69129550167d9f001cb1008c4ac16398a"
 }
