@@ -1,40 +1,40 @@
 {
-  "versionName": "1.2.4",
-  "versionCode": 516,
+  "versionName": "1.2.5",
+  "versionCode": 517,
   "tags": [
     "аниме",
     "тв"
   ],
   "abis": {
     "arm64-v8a": {
-      "file": "lolka-1.2.4-arm64-v8a.apk",
-      "sha256": "cdd31c25d3e72d4d289e5f6ecca12cfc6f1c72c194595f934947c342c0808c3a"
+      "file": "lolka-1.2.5-arm64-v8a.apk",
+      "sha256": "3496594fc1f315f6eb83e94ba12033b4bc9f1bafe541657e765b874ca4cf9fdb"
     },
     "armeabi-v7a": {
-      "file": "lolka-1.2.4-armeabi-v7a.apk",
-      "sha256": "64eabf6b1bf6cfafc1d6eaabbd41f191cbe27e90ab3fd6d3ab9fad3b8bfcb892"
+      "file": "lolka-1.2.5-armeabi-v7a.apk",
+      "sha256": "17b3b2eb72fbd2f2ce13201196bed2061cda03b6e592a808d29b5596a1ffe037"
     },
     "x86_64": {
-      "file": "lolka-1.2.4-x86_64.apk",
-      "sha256": "8fd7761d3f5fe2cd9d9bac822e9fbba2aae9646e3da8a3fd8f2f45bb22d03829"
+      "file": "lolka-1.2.5-x86_64.apk",
+      "sha256": "13eb40942bfca10d1a9676c53c0676e01353d3367a71bda156a55273a64e4a0e"
     }
   },
-  "file": "lolka-1.2.4.apk",
-  "sha256": "deb8f2f0166f24e27d6c68dd6864d6ce0f75c644440dc6adbc125b5f87a5a56e",
+  "file": "lolka-1.2.5.apk",
+  "sha256": "adc41da58cbb772a8c86c8827ca8c3f25f1050f6c33df6291db417a7802def98",
   "scopeVersions": {
     "all": 516,
-    "anime": 516,
+    "anime": 517,
     "manga": 515,
     "optional_1": 516,
     "optional_2": 515,
-    "tv": 516
+    "tv": 517
   },
   "tvScopeVersions": {
     "all": 516,
-    "anime": 516,
+    "anime": 517,
     "manga": 515,
     "optional_1": 516,
     "optional_2": 515,
-    "tv": 516
+    "tv": 517
   }
 }
