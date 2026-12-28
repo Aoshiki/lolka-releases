@@ -13,10 +13,10 @@
 <!-- installers -->
 ## Скачать
 
-**Android 1.2.3**
+**Android 1.2.4**
 
-[Универсальный APK](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3.apk) · [arm64-v8a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3-arm64-v8a.apk) · [armeabi-v7a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3-armeabi-v7a.apk) · [x86_64](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3-x86_64.apk)
+[Универсальный APK](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4.apk) · [arm64-v8a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4-arm64-v8a.apk) · [armeabi-v7a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4-armeabi-v7a.apk) · [x86_64](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4-x86_64.apk)
 
-**Android TV 1.2.3**
+**Android TV 1.2.4**
 
-[Универсальный APK](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3.apk) · [arm64-v8a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3-arm64-v8a.apk) · [armeabi-v7a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3-armeabi-v7a.apk) · [x86_64](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.3/lolka-1.2.3-x86_64.apk)
+[Универсальный APK](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4.apk) · [arm64-v8a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4-arm64-v8a.apk) · [armeabi-v7a](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4-armeabi-v7a.apk) · [x86_64](https://github.com/Aoshiki/lolka-releases/releases/download/android-1.2.4/lolka-1.2.4-x86_64.apk)
